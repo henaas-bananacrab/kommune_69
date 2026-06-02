@@ -1,4 +1,4 @@
-const { fetchIncidents, createIncident, fetchAllSections, updateIncident } = require('../repositories/incidentRepository');
+const { fetchIncidents, createIncident, fetchAllSections, updateIncident, deleteIncident } = require('../repositories/incidentRepository');
 
 async function getIncidents(req, res) {
     try {
@@ -43,9 +43,21 @@ async function updateIncidentController(req, res) {
     }
 }
 
+async function deleteIncidentController(req, res) {
+    const { incident_id } = req.params;
+    try {
+        const result = await deleteIncident(incident_id);
+        res.status(200).json({ success: true, message: 'Incident deleted successfully', incidentId: incident_id });
+    } catch (error) {
+        console.error('Error deleting incident:', error);
+        res.status(500).json({ success: false, message: 'Error deleting incident' });
+    }
+}
+
 module.exports = {
     getIncidents,
     createIncidentController,
     getSections,
-    updateIncidentController
+    updateIncidentController,
+    deleteIncidentController
 };

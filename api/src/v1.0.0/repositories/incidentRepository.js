@@ -73,9 +73,24 @@ async function fetchAllSections() {
     }
 }
 
+async function deleteIncident(incident_id) {
+    try {
+        const [results] = await db.execute(
+            'DELETE FROM incident WHERE incident_id = ?',
+            [incident_id]
+        );
+
+        return results;
+    } catch (error) {
+        console.error('Error deleting incident:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     fetchIncidents,
     createIncident,
     updateIncident,
-    fetchAllSections
+    fetchAllSections,
+    deleteIncident
 };
